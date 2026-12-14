@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RDMALink: cable your Macs together without a loop</title>
+<title>RDMALink: cable your Mac computers together without a loop</title>
 <meta name="description" content="With RDMALink you choose which Thunderbolt ports stay in Thunderbolt Bridge and which leave it. A port that leaves gets an IPv6 link-local address of its own, and you can cable it to another Mac for RDMA without creating a network loop.">
 <link rel="canonical" href="https://dev7a.github.io/rdmalink/">
 <meta name="color-scheme" content="dark light">
@@ -16,18 +16,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RDMALink">
 <meta property="og:url" content="https://dev7a.github.io/rdmalink/">
-<meta property="og:title" content="RDMALink: cable your Macs together without a loop">
+<meta property="og:title" content="RDMALink: cable your Mac computers together without a loop">
 <meta property="og:description" content="With RDMALink you choose which Thunderbolt ports stay in Thunderbolt Bridge and which leave it. A port that leaves gets an IPv6 link-local address of its own, and you can cable it to another Mac for RDMA without creating a network loop.">
-<meta property="og:image" content="https://dev7a.github.io/rdmalink/assets/shots/hub-dark.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="2000">
-<meta property="og:image:height" content="1433">
-<meta property="og:image:alt" content="The RDMALink window on a Mac Studio: the back of the Mac in 3D with its Thunderbolt ports ringed, and under the heading “Five ports are ready for RDMA”, a list of every port and its state.">
+<meta property="og:image" content="https://dev7a.github.io/rdmalink/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two lanes of light run behind the headline “Cable your Mac computers together without a loop” and into two Thunderbolt ports on the back of a plain machine.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="RDMALink: cable your Macs together without a loop">
+<meta name="twitter:title" content="RDMALink: cable your Mac computers together without a loop">
 <meta name="twitter:description" content="With RDMALink you choose which Thunderbolt ports stay in Thunderbolt Bridge and which leave it. A port that leaves gets an IPv6 link-local address of its own, and you can cable it to another Mac for RDMA without creating a network loop.">
-<meta name="twitter:image" content="https://dev7a.github.io/rdmalink/assets/shots/hub-dark.jpg">
-<meta name="twitter:image:alt" content="The RDMALink window on a Mac Studio: the back of the Mac in 3D with its Thunderbolt ports ringed, and under the heading “Five ports are ready for RDMA”, a list of every port and its state.">
+<meta name="twitter:image" content="https://dev7a.github.io/rdmalink/assets/og.png">
+<meta name="twitter:image:alt" content="Two lanes of light run behind the headline “Cable your Mac computers together without a loop” and into two Thunderbolt ports on the back of a plain machine.">
 <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -50,7 +50,7 @@
 <a href="#how">How it works</a>
 <a href="#why">Why</a>
 <a href="#see">See it</a>
-<a href="#macs">Macs</a>
+<a href="#macs">Hardware</a>
 <a href="#install">Install</a>
 <a class="gh-nav" href="https://github.com/dev7a/rdmalink">GitHub</a>
 </nav>
@@ -62,7 +62,7 @@
 
 <section id="top" class="hero wrap">
 <div class="hero-copy">
-<div class="hero-eyebrow"><span class="dot" aria-hidden="true"></span><span>A small utility for Macs with Thunderbolt 5</span></div>
+<div class="hero-eyebrow"><span class="dot" aria-hidden="true"></span><span>A small utility for Mac computers with Thunderbolt 5</span></div>
 <div class="hero-title">
 <svg class="hero-lanes" viewBox="0 0 1440 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
@@ -77,7 +77,7 @@
 <g class="lane-core"><path class="lane-a" d="M0 80H90C350 80 350 212 610 212H1440" pathLength="1"></path><path class="lane-b" d="M0 360H90C350 360 350 228 610 228H1440" pathLength="1"></path></g>
 <g class="lane-pulse"><path class="pulse-glow" d="M0 212H360M0 228H360"></path><path class="pulse-core" d="M0 212H360M0 228H360"></path></g>
 </svg>
-<h1>Cable your Macs together without a&#160;loop.</h1>
+<h1>Cable your Mac computers together without a&#160;loop.</h1>
 </div>
 <p class="hero-lede">With RDMALink you choose which Thunderbolt ports stay in Thunderbolt Bridge and which leave it. A port that leaves gets an IPv6 link-local address of its own, and you can cable it to another Mac for RDMA without creating a network loop.</p>
 <div class="cta">
@@ -181,7 +181,7 @@
 <div class="intro">
 <div class="head" data-reveal>
 <div class="eyebrow">See it</div>
-<h2 class="h2" id="see-title">The Macs it knows, port by port.</h2>
+<h2 class="h2" id="see-title">Every Mac it knows, port by port.</h2>
 </div>
 <p class="lead" data-reveal>Pick a Mac, drag to turn it, and hover over a port for its name. A ring of four arcs marks a Thunderbolt 5 port in Thunderbolt Bridge; a solid, brighter ring marks one set up for RDMA. Click a Thunderbolt port to see the change RDMALink makes.</p>
 </div>
@@ -302,8 +302,8 @@
 
 <section id="macs" class="section macs wrap" aria-labelledby="macs-title">
 <div class="head" data-reveal>
-<div class="eyebrow">Macs</div>
-<h2 class="h2" id="macs-title">Works on Macs with Thunderbolt 5.</h2>
+<div class="eyebrow">Hardware</div>
+<h2 class="h2" id="macs-title">Works on Mac computers with Thunderbolt 5.</h2>
 </div>
 <div class="grid-3">
 <article class="mac panel" data-reveal>
@@ -421,7 +421,7 @@
 <a href="https://github.com/dev7a/rdmalink/issues">Report an issue</a>
 </nav>
 </div>
-<p class="footer-legal">Thunderbolt is a trademark of Intel Corporation. Mac and macOS are trademarks of Apple Inc. RDMALink is an independent project, not affiliated with Apple or Intel.</p>
+<p class="footer-legal">Apple, Mac, Mac Studio, Mac mini, MacBook Pro and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Thunderbolt is a trademark of Intel Corporation or its subsidiaries. RDMALink is an independent project, not affiliated with or endorsed by Apple or Intel.</p>
 </div>
 </footer>
 

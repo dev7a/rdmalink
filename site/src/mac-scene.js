@@ -50,6 +50,20 @@ function createMacKit(T, renderer) {
         ['hdmi', 'right', 0.869, 0.5]
       ]
     },
+    // Site: a plain machine, not any Mac, for the hero and the Why diagrams: a graphite box with four
+    // Thunderbolt ports on its back and nothing else, no grille, band or other opening. Its back ports
+    // have the Mac Studio's names, width and spacing, so hero.js and why3d.js frame and cable it as they
+    // did the Mac Studio, but it is lower and shallower, and only the viewer draws a real Mac.
+    generic: {
+      w: 19.7, h: 6.4, d: 13.5, r: 1.1, bevel: 0.2, band: 0, vertical: true, shell: 'shell',
+      rest: { th: PI - 0.55, ph: 0.30 },
+      rows: [
+        ['tb', 'back', 0.157, 0.42, 'Back, far left', true, true],
+        ['tb', 'back', 0.207, 0.42, 'Back, middle left'],
+        ['tb', 'back', 0.258, 0.42, 'Back, middle right'],
+        ['tb', 'back', 0.309, 0.42, 'Back, far right']
+      ]
+    },
     // .mini: Mac mini with M4 Pro or M5 Pro. The front two are USB-C that carries
     // USB only.
     mini: {
@@ -161,6 +175,7 @@ function createMacKit(T, renderer) {
   // paint() (Site: was applyTheme()), so a switch recolours these shared materials in place.
   var M = {
     metal: new T.MeshStandardMaterial({ color: srgb(0xc9cacd), metalness: 0.9, roughness: 0.34 }),
+    shell: new T.MeshStandardMaterial({ color: srgb(0x6b6e75), metalness: 0.75, roughness: 0.42 }), // Site: the generic machine's
     pad: new T.MeshStandardMaterial({ color: srgb(0xc3c4c7), metalness: 0.85, roughness: 0.5 }),
     band: new T.MeshStandardMaterial({ metalness: 0.5, roughness: 0.7 }),
     recess: new T.MeshStandardMaterial({ metalness: 0.1, roughness: 0.9 }),
@@ -431,7 +446,7 @@ function createMacKit(T, renderer) {
     var group = new T.Group(), solids = [], proxies = [], features = [];
     function solid(mesh) { mesh.castShadow = true; mesh.userData.solid = true; solids.push(mesh); return mesh; }
     if (!m.lid) {
-      var body = solid(new T.Mesh(prism(m.w, m.d, m.r, m.h - m.band, m.bevel), M.metal));
+      var body = solid(new T.Mesh(prism(m.w, m.d, m.r, m.h - m.band, m.bevel), M[m.shell || 'metal'])); // Site: shell
       body.position.y = m.band; group.add(body);
       if (m.band) {
         var inset = 0.55;

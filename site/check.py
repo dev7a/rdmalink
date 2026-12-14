@@ -42,14 +42,14 @@ THREE = "assets/vendor/three.r128.min.js"
 THREE_SRI = "sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu"
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
        "font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'")
-H1 = "Cable your Macs together without a loop."
+H1 = "Cable your Mac computers together without a loop."
 H2 = [
     "Three steps for each cable.",
     "With Thunderbolt Bridge, a second cable makes a loop.",
-    "The Macs it knows, port by port.",
+    "Every Mac it knows, port by port.",
     "RDMALink only changes the Mac it runs on.",
     "It changes only the ports you choose, and it can undo that.",
-    "Works on Macs with Thunderbolt 5.",
+    "Works on Mac computers with Thunderbolt 5.",
     "Install",
 ]
 LEFTOVERS = ["{{", "/_blob/", "x-dc", "dc-import", "<!-- build:", "/* build:"]

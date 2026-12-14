@@ -45,6 +45,7 @@ site/
   build.py            src → dist, standard library only
   check.py            the checks above
   tools/why.py        the two animated Why diagrams: markup and CSS
+  tools/og.sh         the link preview image, rendered from the built hero
   src/
     index.html        the page, with the build placeholders
     styles.css        every style; dark by default, light under prefers-color-scheme
@@ -52,7 +53,7 @@ site/
                       the How it works story, the keys that page through a pinned sequence
     site.js           the Why diagrams' Pause buttons
     mac-scene.js      the Macs in three.js (createMacKit, createMacScene), pixelRatio and loadThree
-    hero.js           the hero's Mac Studio and the lanes that run into its ports
+    hero.js           the hero's machine and the lanes that run into its ports
     why3d.js          the Why diagrams in 3D
     viewer.js         the 3D viewer and the See it sequence: picker, hover label, keyboard, fallback
     assets/
@@ -61,13 +62,14 @@ site/
       shots/1000/     the same at 1000 px wide, for srcset
       vendor/         three.js r128, with its MIT licence
       icon-512.png    the app icon; icon-32.png and icon-64.png are the same, smaller
+      og.png          the link preview image, 1200 × 630 (tools/og.sh)
   dist/               the built site (not committed)
 ```
 
 - **The page.** Top to bottom: the hero, How it works, Why, See it, Then the
-  other Mac, What it changes, Macs and Install. The header's links follow the
-  same order. The beam, the accent line, closes the hero, right above How it
-  works.
+  other Mac, What it changes, Hardware and Install. The header's links
+  follow the same order. The beam, the accent line, closes the hero, right above
+  How it works.
 - **Layout.** At 1200 px and wider the page is the design's desktop artboard
   (1440 wide, content 1280 max, 80 px gutters); at 480 px and narrower it is
   the phone artboard (390 wide). In between every size runs from its phone
@@ -95,35 +97,38 @@ site/
   the next instead of a page at a time. Switching reduced motion on or off
   keeps the reader in the same place in the same section, though the page's
   height changes. Its comments and the ones in styles.css say how.
-- **The hero.** From 1024 px the headline is on the left and a Mac Studio
-  (`hero.js`) on the right. It turns to its back while the logo's two lanes
-  draw in under the headline; they end on two back Thunderbolt ports, which
-  leave the bridge as each lane arrives, and a pulse runs along them once; then
-  nothing moves and the scene stops drawing. `mac-scene.js` projects the ports
-  (`portAt`), so the lanes are built for the layout and the theme in CSS
-  pixels; they come in from the window's edge however wide it is. Below
-  1024 px there is no 3D Mac: the copy takes the width, and How it works, right
-  under the hero, opens on the app's own picture of the Mac. The lanes are then
-  a static drawing behind the headline, and three.js is not fetched for the
-  hero. Without WebGL or three.js, or with reduced motion, the hero is the plain
-  one: the copy, centred, with the static lanes behind the headline; `motion.js`
-  checks for WebGL before the first paint (`html.gl`), so a browser without it
-  never shows the 3D layout first. A lost context brings the plain hero until
-  the browser restores it, and then the Mac comes back as the opening left it.
-  The hero has no screenshot; `hub-dark.jpg` is the Open Graph image, and the
-  hub shots are also the 3D viewer's fallback picture.
+- **The hero.** From 1024 px the headline is on the left and a plain machine
+  (`hero.js`) on the right: `mac-scene.js`'s generic model, a graphite box with
+  four Thunderbolt ports, not any real Mac. Only the 3D viewer draws real Macs.
+  It turns to its back while the logo's two lanes draw in under the headline;
+  they end on two back Thunderbolt ports, which leave the bridge as each lane
+  arrives, and a pulse runs along them once; then nothing moves and the scene
+  stops drawing. `mac-scene.js` projects the ports (`portAt`), so the lanes are
+  built for the layout and the theme in CSS pixels; they come in from the
+  window's edge however wide it is. Below 1024 px there is no 3D Mac: the copy
+  takes the width, and How it works, right under the hero, opens on the app's
+  own picture of the Mac. The lanes are then a static drawing behind the
+  headline, and three.js is not fetched for the hero. Without WebGL or three.js,
+  or with reduced motion, the hero is the plain one: the copy, centred, with the
+  static lanes behind the headline; `motion.js` checks for WebGL before the
+  first paint (`html.gl`), so a browser without it never shows the 3D layout
+  first. A lost context brings the plain hero until the browser restores it, and
+  then the machine comes back as the opening left it. The hero has no
+  screenshot. The Open Graph image, `assets/og.png`, is the hero itself:
+  `site/tools/og.sh` renders it from the built page, so run it after `build.py`
+  whenever the hero changes. The hub shots are the 3D viewer's fallback picture.
 - **The Why diagrams.** `tools/why.py` writes both figures: a desktop and a
-  phone variant of each drawing (a container query shows one), the Pause
-  button, and the CSS animation. Its docstring explains the 18-second script,
-  the broadcast times and the opening frame. Where a figure's drawing is at
-  least 360 px wide, `why3d.js` replaces it with two Mac Studios in 3D and their
+  phone variant of each drawing (a container query shows one), the Pause button,
+  and the CSS animation. Its docstring explains the 18-second script, the
+  broadcast times and the opening frame. Where a figure's drawing is at least
+  360 px wide, `why3d.js` replaces it with two plain machines in 3D and their
   cables, reading the script from why.py's drawing so the two cannot drift
-  apart; the labels are HTML placed over the scene. The scene is made a step
-  a frame, once the hero's opening is over or when the figures come near,
+  apart; the labels are HTML placed over the scene. The scene is made a step a
+  frame, once the hero's opening is over or when the figures come near,
   whichever is first, so it never holds up a scroll. Phones, and the page
-  without JavaScript or WebGL, keep the drawing. With reduced motion each
-  figure holds one frame and the Pause buttons are hidden; the figures also
-  pause while off screen (`site.js`, `why3d.js`).
+  without JavaScript or WebGL, keep the drawing. With reduced motion each figure
+  holds one frame and the Pause buttons are hidden; the figures also pause while
+  off screen (`site.js`, `why3d.js`).
 - **The 3D viewer.** `viewer.js` loads three.js only when the viewer comes near
   the viewport, and the scene draws only while it is on screen and the tab is
   showing. Its idle turn slows to a stop within five seconds. At 1024 × 600
