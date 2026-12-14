@@ -35,8 +35,8 @@ the interesting surface is small and specific:
 - **The diagnostics file**, if it can be made to contain something it should
   not.
 - **Distribution.** Releases are signed with a Developer ID, notarized and
-  stapled by Apple, and built by `.github/workflows/release.yml` from a GPG-
-  signed `v*` tag whose key is listed in `script/release/trusted-signers.asc`.
+  stapled, and built by `.github/workflows/release.yml` from a GPG-signed `v*`
+  tag whose key is listed in `script/release/trusted-signers.asc`.
   A way to get an unsigned, unnotarized or unintended build published under
   this repository's releases is in scope, as is anything that lets a release be
   cut without that signed tag.

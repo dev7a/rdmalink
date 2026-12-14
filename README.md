@@ -141,7 +141,7 @@ spctl --assess --type open --context context:primary-signature -vv RDMALink-<ver
 ```
 
 The first must print `OK`. The second must print `source=Notarized Developer ID`;
-anything else means the image is not the one Apple notarized. There is more on
+anything else means the image is not the one that was notarized. There is more on
 this in [script/release/README.md](script/release/README.md).
 
 `release.json` is the build's receipt: the tag, the commit and the tag object
