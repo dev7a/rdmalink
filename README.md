@@ -5,8 +5,8 @@
 <h1 align="center">RDMALink</h1>
 
 <p align="center">
-  <b>Cable your Macs together without a loop.</b><br>
-  A small utility for Macs with Thunderbolt 5.
+  <b>Cable your Mac computers together without a loop.</b><br>
+  A small utility for Mac computers with Thunderbolt 5.
 </p>
 
 <p align="center">
@@ -62,7 +62,7 @@ set up, those two ports are out of the bridge and the next cable can go in.
 RDMALink won't set up a port while two ports with a Mac on the end share a
 bridge, and carries on once one of those cables is out.
 
-## Macs
+## Supported Mac computers
 
 | Mac | Chips | Thunderbolt 5 ports |
 | --- | --- | --- |
@@ -195,3 +195,11 @@ each operation would do. It never writes anything.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Trademarks
+
+Apple, Mac, Mac Studio, Mac mini, MacBook, MacBook Pro, macOS, Keychain,
+App Store and Xcode are trademarks of Apple Inc., registered in the U.S. and
+other countries and regions. Thunderbolt is a trademark of Intel Corporation or
+its subsidiaries. RDMALink is an independent project, not affiliated with or
+endorsed by Apple or Intel.

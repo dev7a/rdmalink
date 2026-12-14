@@ -1,6 +1,7 @@
 // The hero's opening, after motion.js has started it (html.hero-go). From 1024 px the headline is on the left
-// and the Mac Studio in 3D (mac-scene.js) on the right, on its stage, and the app icon's two lanes, drawn as
-// light, run behind the headline and on into two of the Mac's back Thunderbolt ports. It plays once: the
+// and a plain machine in 3D on the right, on its stage: mac-scene.js's generic model, not any real Mac. The
+// app icon's two lanes, drawn as light, run behind the headline and on into two of the machine's back
+// Thunderbolt ports (the Mac's, below: the machine stands for one). It plays once: the
 // Mac comes up at its front three-quarters, every port in Thunderbolt Bridge, and turns to its back while
 // the lanes draw in from the left; they reach their ports as the Mac settles, and as each one arrives its
 // port leaves the bridge (the ring closes: Ready for RDMA). Back, middle right follows, as the first
@@ -307,7 +308,7 @@
     try {
       scene = window.createMacScene(T, canvas, {
         theme: theme(),
-        model: 'studio',
+        model: 'generic',
         idle: false,
         // Every port in the bridge (at the opening's end, all but the three it took out), and no cable: the
         // lanes are the cables.

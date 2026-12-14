@@ -1,5 +1,6 @@
-// The Why diagrams in 3D: in each figure, two Mac Studios (createMacKit, mac-scene.js) seen from behind,
-// turned a little toward each other, with two cables between their back Thunderbolt ports.
+// The Why diagrams in 3D: in each figure, two plain machines, Mac A and Mac B (createMacKit's generic model in
+// mac-scene.js, not any real Mac), seen from behind, turned a little toward each other, with two cables
+// between their back Thunderbolt ports.
 //
 // tools/why.py still writes each figure's drawing, and the drawing is what the figure shows without
 // JavaScript or WebGL, until the 3D has drawn its first frame, after a lost context, and in a figure whose
@@ -276,7 +277,7 @@
   var TURN = 0.12;             // rad each Mac is turned toward the other
   var VIEW = [0.5, 0.13];      // the camera: rad round to the ports' side, rad above the desk
   var BOOT = 1.9;              // cm a plug stands out of its port
-  var RISE = 1.35;             // cm from a port's middle up to its bridge, which runs along the ports under the grille
+  var RISE = 1.35;             // cm from a port's middle up to its bridge, which runs along the ports above them
   var FL = 'Back, far left', ML = 'Back, middle left', MR = 'Back, middle right', FR = 'Back, far right';
   var BACK = [FL, ML, MR, FR];
 
@@ -314,7 +315,7 @@
     // The Macs: backs to the camera (at -z), Mac A on the left of the picture (+x), each turned toward
     // the other. Right, the two cabled ports are Ready for RDMA; the other two stay in the bridge.
     var plan = { ready: left ? [] : [FL, FR], ringed: BACK, plugged: [] };
-    var macA = kit.build('studio', plan), macB = kit.build('studio', plan);
+    var macA = kit.build('generic', plan), macB = kit.build('generic', plan);
     macA.group.position.set(D, 0, 0); macA.group.rotation.y = TURN;
     macB.group.position.set(-D, 0, 0); macB.group.rotation.y = -TURN;
     scene.add(macA.group, macB.group);
@@ -362,7 +363,7 @@
     }
     var cables = [cable(A1, B1, 1.9, 0.42), cable(A2, B2, 2.7, 0.62)];
 
-    // The bridges: on each Mac's back, from one port up, along the row of ports just under the grille,
+    // The bridges: on each Mac's back, from one port up, along the row of ports just above them,
     // and down into the other: a bracket over the ports it joins, as the drawing's pill holds them.
     function bridgeCurve(fa, fb) {
       var pa = fa.pos, pb = fb.pos, z = pa.z - 0.08, top = pa.y + RISE, r = 0.45, dir = pb.x > pa.x ? 1 : -1;
